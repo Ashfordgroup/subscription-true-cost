@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription True-Cost Checker — what your subscriptions cost per year, on one basis</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.7rem; } label { display: block; margin-top: 0.8rem; font-weight: bold; }
+  input, select { width: 100%; padding: 0.5rem; font-size: 1rem; box-sizing: border-box; }
+  button { margin-top: 1.2rem; padding: 0.7rem 1.4rem; font-size: 1rem; cursor: pointer; }
+  .row { border: 1px solid #999; padding: 0.8rem; margin-top: 1rem; }
+  #out { margin-top: 1.5rem; border-top: 2px solid #1a1a1a; padding-top: 1rem; }
+  .verdict { font-size: 1.25rem; font-weight: bold; }
+  small { color: #444; }
+</style>
+</head>
+<body>
+<h1>Subscription True-Cost Checker</h1>
+<p>Most people know what one subscription costs per month and have no clear picture of what all of them cost per year. Weekly, monthly, quarterly, and yearly charges sit on different bases, so the total stays fuzzy, and a charge for something you stopped using can run for months before anyone notices. Paid managers will find these charges for a fee, usually after you link a bank account. This page does the arithmetic part for free, with no bank link and no account. You type each charge, how often it bills, and when you last actually used it. The page puts every charge on a yearly basis, adds them up, gives the monthly equivalent, and flags the ones you have not used in more than 90 days, or have never used, so you can review those first. Everything runs on this page, in your browser. Nothing you type is sent anywhere, stored, or tracked, and there is no sign-up or email gate. This page never cancels anything. Whether a flagged charge should end is your decision, and this page makes no claim that cancelling will save a specific amount — it only shows what the charge costs per year if it keeps running.</p>
+
+<p>A worked example, with made-up numbers: a music service at $15 per month used in the last week, a storage plan at $20 per month that has never been used, and a software plan at $120 per year last used more than 90 days ago. On a yearly basis that is $180 plus $240 plus $120, a total of $540 per year, or $45 per month. The flagged total is $360 per year — the storage plan and the software plan — because both are marked REVIEW FIRST. The music service is marked IN USE and is not in the flagged total. Change any charge, period, or last-used answer and the totals change with it.</p>
+
+<div id="rows">
+  <div class="row"><label>Name<input class="nm" type="text" value="Music service"></label><label>Charge ($)<input class="am" type="number" min="0" step="0.01" value="15"></label><label>Bills<select class="pe"><option value="weekly">weekly</option><option value="monthly" selected>monthly</option><option value="quarterly">quarterly</option><option value="yearly">yearly</option></select></label><label>Last used<select class="lu"><option value="week" selected>in the last week</option><option value="month">in the last month</option><option value="31to90">31 to 90 days ago</option><option value="over90">more than 90 days ago</option><option value="never">never</option></select></label></div>
+  <div class="row"><label>Name<input class="nm" type="text" value="Storage plan"></label><label>Charge ($)<input class="am" type="number" min="0" step="0.01" value="20"></label><label>Bills<select class="pe"><option value="monthly" selected>monthly</option><option value="weekly">weekly</option><option value="quarterly">quarterly</option><option value="yearly">yearly</option></select></label><label>Last used<select class="lu"><option value="never" selected>never</option><option value="week">in the last week</option><option value="month">in the last month</option><option value="31to90">31 to 90 days ago</option><option value="over90">more than 90 days ago</option></select></label></div>
+  <div class="row"><label>Name<input class="nm" type="text" value="Software plan"></label><label>Charge ($)<input class="am" type="number" min="0" step="0.01" value="120"></label><label>Bills<select class="pe"><option value="yearly" selected>yearly</option><option value="weekly">weekly</option><option value="monthly">monthly</option><option value="quarterly">quarterly</option></select></label><label>Last used<select class="lu"><option value="over90" selected>more than 90 days ago</option><option value="week">in the last week</option><option value="month">in the last month</option><option value="31to90">31 to 90 days ago</option><option value="never">never</option></select></label></div>
+</div>
+<button id="go" type="button">Work out the true cost</button>
+
+<div id="out" aria-live="polite"></div>
+
+<h2>How to use the result</h2>
+<ol>
+<li>Start with the REVIEW FIRST rows. Open each service and check whether anything depends on it — a shared account, files stored there, or a plan someone else in the household uses.</li>
+<li>Check the renewal date and the cancellation terms inside that service itself. This page does not know them, and they differ by service.</li>
+<li>If you decide to cancel, cancel inside the service or the app store that bills you, and keep the confirmation. A charge can also come back if it was paused rather than cancelled.</li>
+<li>Re-run this list once a quarter. New trials turn into paid charges, and prices change at renewal.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><strong>Why not just link my bank account to a manager?</strong> That is a real option, and managers charge for it — commonly $84 to $168 per year in the 2026 summaries this page was checked against. Linking also hands a third party ongoing access to your transactions. This page is the smaller step: your own list, your own arithmetic, no link and no fee. It will miss a charge you forget to type in, and it says so plainly.</p>
+<p><strong>Is this financial advice?</strong> No. This page does arithmetic on charges you enter and flags rows by the last-used answer you gave. It is a planning aid, not financial, legal, or tax advice, and it makes no promise about what you should keep or cancel.</p>
+<p><strong>Does a REVIEW FIRST flag mean I should cancel it?</strong> No. It means the charge is costing the yearly amount shown and, by your own answer, you have not used it recently or at all. That is worth a look. It is not proof the service has no value to you or your household.</p>
+<p><strong>What about charges I cannot remember?</strong> They are not in this list, so they are not in the totals. A card or bank statement is the place to find them; bring that list back here and add each charge as its own row in a fuller version of this check.</p>
+<p><strong>Who made this?</strong> Advantaprofit, a bookkeeping practice that works with sole proprietors and small service businesses. The page is free because the arithmetic should be. If the books behind the charges need a look, that is the paid work, and it starts with a conversation, not this page.</p>
+
+<p><small>Dated December 24, 2026. Free, no sign-up, no tracking. Figures are your own entries; nothing here is a forecast or a guarantee.</small></p>
+
+<script src="core.js"></script>
+<script>
+document.getElementById("go").addEventListener("click", function () {
+  var items = [];
+  var rows = document.querySelectorAll(".row");
+  rows.forEach(function (row) {
+    items.push({ name: row.querySelector(".nm").value, amount: row.querySelector(".am").value, period: row.querySelector(".pe").value, lastUsed: row.querySelector(".lu").value });
+  });
+  var r = compute(items);
+  var out = document.getElementById("out");
+  if (!r.ok) { out.innerHTML = "<p><strong>" + r.error + "</strong></p>"; return; }
+  var html = "<p class='verdict'>" + r.verdict + "</p><p>Total: <strong>" + fmt(r.annualCents) + " per year</strong> (" + fmt(r.monthlyCents) + " per month) &middot; Flagged for review: <strong>" + fmt(r.flaggedAnnualCents) + " per year</strong></p><ul>";
+  r.rows.forEach(function (row) { html += "<li>" + row.name.replace(/</g, "&lt;") + ": " + fmt(row.annualCents) + "/yr — " + row.flag + "</li>"; });
+  html += "</ul><p>A flagged total is what those charges cost per year if they keep running. It is not a promised saving.</p>";
+  out.innerHTML = html;
+});
+</script>
+</body>
+</html>
